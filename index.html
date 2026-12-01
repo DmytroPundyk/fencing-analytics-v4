@@ -117,12 +117,40 @@ nav .nav-language-toggle{position:static!important;display:inline-flex!important
 #stats .stats-subtype-meter>span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#269e9c,#36d3c0)}
 #stats .stats-subtypes:not([open]){margin-bottom:0}
 @media(max-width:600px){#stats .stats-breakdown-grid{grid-template-columns:1fr}#stats .stats-subtype-list .stats-line{font-size:12px}}
+
+/* FIE season calendar */
+.fie-calendar-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.fie-calendar-head h2{margin:4px 0 6px}
+.fie-calendar-head .btn{white-space:nowrap;text-decoration:none}
+.fie-calendar-controls{display:grid;grid-template-columns:180px 180px minmax(220px,1fr);gap:12px;margin:20px 0 14px;align-items:end}
+.fie-calendar-controls label{display:grid;gap:6px;font-weight:650;font-size:13px}
+.fie-calendar-controls input,.fie-calendar-controls select{width:100%;min-width:0}
+.fie-calendar-summary{color:var(--muted,#9fb0c3);font-size:13px;margin:8px 0 14px}
+.fie-calendar-list{display:grid;gap:10px}
+.fie-calendar-month{font-size:15px;font-weight:800;margin:15px 0 2px;color:var(--text,#edf4ff)}
+.fie-event-row{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--border,#3a526e);border-radius:13px;background:rgba(255,255,255,.025)}
+.fie-event-date{font-weight:800;font-size:14px;line-height:1.35}
+.fie-event-date small{display:block;font-size:11px;color:var(--muted,#9fb0c3);font-weight:600;margin-top:4px}
+.fie-event-main{min-width:0}
+.fie-event-title{font-weight:800;font-size:15px;margin-bottom:4px}
+.fie-event-meta{color:var(--muted,#9fb0c3);font-size:12px;line-height:1.5}
+.fie-event-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.fie-event-tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;background:rgba(66,196,183,.12);color:#65d7c8;font-size:11px;font-weight:750}
+.fie-event-status{font-size:11px;font-weight:750;padding:5px 9px;border-radius:99px;white-space:nowrap}
+.fie-event-status.past{background:rgba(148,163,184,.14);color:#b6c5d7}
+.fie-event-status.upcoming{background:rgba(48,190,146,.14);color:#69dfb7}
+.fie-event-link{display:inline-flex;align-items:center;gap:5px;color:#70d9cc;text-decoration:none;font-weight:750;font-size:12px;white-space:nowrap}
+.fie-event-link:hover{text-decoration:underline}
+.fie-calendar-empty{padding:24px;border:1px dashed var(--border,#3a526e);border-radius:12px;text-align:center;color:var(--muted,#9fb0c3)}
+.fie-calendar-note{margin-top:18px}
+@media(max-width:760px){.fie-calendar-controls{grid-template-columns:1fr 1fr}.fie-search-label{grid-column:1/-1}.fie-event-row{grid-template-columns:82px minmax(0,1fr);gap:9px;padding:12px}.fie-event-row>.fie-event-link{grid-column:2;justify-self:start}.fie-event-status{grid-column:2;justify-self:start}.fie-calendar-head .btn{width:100%;justify-content:center}}
+@media(max-width:430px){.fie-calendar-controls{grid-template-columns:1fr}.fie-search-label{grid-column:auto}.fie-event-row{grid-template-columns:1fr}.fie-event-row>.fie-event-link,.fie-event-status{grid-column:1}.fie-event-date small{display:inline;margin-left:6px}}
 </style>
 </head>
 <body>
 <header><div class="brand-mark">FA</div><div><h1>Fencing Analytics</h1><p>Панель тренера · аналітика фехтування</p></div></header>
 <nav aria-label="Головна навігація">
-<button class="active" data-tab="dashboard"><span class="nav-icon">▦</span>Огляд</button><button data-tab="competition"><span class="nav-icon">◈</span>Змагання / імпорт</button><button id="athleteDashboardTab" data-tab="athleteDashboard" class="hidden">Мій кабінет</button><button id="coachReviewTab" data-tab="coachReview" class="hidden"><span class="nav-icon">✓</span>На перевірці</button><button data-tab="athletes"><span class="nav-icon">♙</span>Спортсмени</button><button data-tab="bouts"><span class="nav-icon">⚔</span>Бої</button><button data-tab="analysis"><span class="nav-icon">◉</span>Аналіз бою</button><button data-tab="stats"><span class="nav-icon">▥</span>Статистика</button><button type="button" id="languageToggle" class="language-toggle nav-language-toggle" aria-label="Switch language">EN</button><div class="nav-caption">КОНТРОЛЬ</div>
+<button class="active" data-tab="dashboard"><span class="nav-icon">▦</span>Огляд</button><button data-tab="competition"><span class="nav-icon">◈</span>Змагання / імпорт</button><button id="athleteDashboardTab" data-tab="athleteDashboard" class="hidden">Мій кабінет</button><button id="coachReviewTab" data-tab="coachReview" class="hidden"><span class="nav-icon">✓</span>На перевірці</button><button data-tab="athletes"><span class="nav-icon">♙</span>Спортсмени</button><button data-tab="bouts"><span class="nav-icon">⚔</span>Бої</button><button data-tab="analysis"><span class="nav-icon">◉</span>Аналіз бою</button><button data-tab="stats"><span class="nav-icon">▥</span>Статистика</button><button data-tab="fieCalendar"><span class="nav-icon">▦</span>Календар FIE</button><button type="button" id="languageToggle" class="language-toggle nav-language-toggle" aria-label="Switch language">EN</button><div class="nav-caption">КОНТРОЛЬ</div>
 </nav>
 <main>
 <section id="dashboard" class="tab active">
@@ -182,6 +210,31 @@ nav .nav-language-toggle{position:static!important;display:inline-flex!important
   <p class="hint">Рахунок фіналу може бути відсутнім у вихідному Tableau. У такому разі переможець визначається за місцями 1–2, але рахунок лишається порожнім.</p>
  </div>
 </section>
+
+<section id="fieCalendar" class="tab">
+ <div class="card fie-calendar-card">
+  <div class="fie-calendar-head">
+   <div><div class="eyebrow">FIE · SEASON 2026–2027</div><h2>Календар FIE</h2>
+   <p class="muted">Офіційні змагання з шаблі серед чоловіків — Senior та Junior. Індивідуальні й командні події.</p></div>
+   <a class="btn secondary" href="https://fie.org/events/" target="_blank" rel="noopener noreferrer">Повний календар FIE ↗</a>
+  </div>
+  <div class="fie-calendar-controls">
+   <label>Категорія
+    <select id="fieCategoryFilter"><option value="all">Senior + Junior</option><option value="Senior">Senior</option><option value="Junior">Junior</option></select>
+   </label>
+   <label>Статус
+    <select id="fieStatusFilter"><option value="all">Усі змагання</option><option value="past">Пройшли</option><option value="upcoming">Майбутні</option></select>
+   </label>
+   <label class="fie-search-label">Пошук
+    <input id="fieSearch" type="search" placeholder="Назва, місто або країна…">
+   </label>
+  </div>
+  <div class="fie-calendar-summary" id="fieCalendarSummary" aria-live="polite"></div>
+  <div id="fieCalendarList" class="fie-calendar-list"></div>
+  <p class="hint fie-calendar-note">Список сформовано за офіційними сторінками FIE та перевірено 1 грудня 2026 року. Посилання ведуть на сторінки турнірів FIE. Дати й склад календаря можуть змінюватися організаторами.</p>
+ </div>
+</section>
+
 <section id="athletes" class="tab">
  <div class="card"><h2>Мої спортсмени</h2><p class="hint">Твій персональний список спортсменів для швидкого призначення аналізів. Спортсмен автоматично додається сюди після першого призначення.</p>
  <div class="grid"><div><label for="savedAthleteName">Ім’я спортсмена</label><input id="savedAthleteName" placeholder="Ім’я та прізвище"></div><div><label for="savedAthleteEmail">Електронна адреса</label><input id="savedAthleteEmail" type="email" placeholder="athlete@example.com"></div></div>
@@ -1094,6 +1147,28 @@ $('exportMigrationBtn').addEventListener('click',()=>{
 (()=>{
  const dict={"Панель тренера · аналітика фехтування": "Coaching dashboard · fencing analytics", "Огляд": "Overview", "Змагання / імпорт": "Competitions / Import", "Мій кабінет": "My Dashboard", "На перевірці": "Pending Review", "Спортсмени": "Athletes", "Бої": "Bouts", "Аналіз бою": "Bout Analysis", "Статистика": "Statistics", "КОНТРОЛЬ": "MANAGEMENT", "Огляд роботи": "Workspace Overview", "Усі ключові інструменти тренера — в одному місці.": "All the key coaching tools in one place.", "Система готова до роботи": "System ready", "Профілі, контакти та доступ до аналізів": "Profiles, contacts and access to analyses", "Відкрити розділ →": "Open section →", "Аналітичні дані": "Analytics", "Нанесені та пропущені удари, відсотки, ситуації": "Hits landed and received, percentages and situations", "Переглянути статистику →": "View statistics →", "Бої та завдання": "Bouts and Assignments", "Бої змагань, призначення та матеріали": "Competition bouts, assignments and materials", "Перейти до боїв →": "Go to bouts →", "Роботи на перевірці": "Items pending review", "Результати спортсменів та коментарі": "Athlete results and comments", "Перевірити аналізи →": "Review analyses →", "Швидкий доступ": "Quick Access", "＋ Імпортувати змагання": "＋ Import competition", "◉ Відкрити аналіз бою": "◉ Open bout analysis", "▥ Переглянути статистику": "▥ View statistics", "Від даних до рішень": "From data to decisions", "Аналізуй кожен бій, відстежуй динаміку спортсменів і контролюй виконання завдань.": "Analyze every bout, track athlete progress and monitor task completion.", "Хмарний акаунт Supabase": "Supabase Cloud Account", "Увійди або створи акаунт. Публічний ключ використовується лише в браузері; секретні ключі сюди не вставляються.": "Sign in or create an account. The public key is used only in the browser; never enter secret keys here.", "Пароль": "Password", "Ім’я (для реєстрації)": "Name (for registration)", "Увійти": "Sign in", "Створити акаунт": "Create account", "Вийти": "Sign out", "Зберегти змагання в хмару": "Save competition to cloud", "Завантажити мої змагання": "Load my competitions", "Оберіть збережене змагання": "Select a saved competition", "Видалити вибране змагання": "Delete selected competition", "Supabase ще не підключено.": "Supabase is not connected yet.", "Імпорт змагання": "Import Competition", "Можна завантажити готовий": "You can upload a ready-made", "або JSON-експорти Fencing Time Live. Обробка відбувається локально у браузері.": "or Fencing Time Live JSON exports. Processing takes place locally in your browser.", "JSON-файли Fencing Time Live": "Fencing Time Live JSON files", "Імпортувати JSON": "Import JSON", "Завантажити нормалізований JSON": "Download normalized JSON", "Експорт змагання + удари для V5": "Export competition + hits for V5", "Очистити поточне змагання": "Clear current competition", "Очікую на файл змагання.": "Waiting for a competition file.", "Імпорт з FIE — PDF": "Import from FIE — PDF", "Завантаж три PDF з FIE: Pools, Tableau та Results. Pool Results не потрібен — статистика груп розраховується з протоколів боїв. Файли обробляються локально у браузері.": "Upload three FIE PDFs: Pools, Tableau and Results. Pool Results is not required — pool statistics are calculated from bout protocols. Files are processed locally in your browser.", "PDF-файли FIE (3 обов’язкові)": "FIE PDF files (3 required)", "Перевірити та імпортувати FIE PDF": "Validate and import FIE PDFs", "Очікую на 3 PDF: Pools, Tableau, Results.": "Waiting for 3 PDFs: Pools, Tableau, Results.", "Обери три PDF-файли з одного змагання FIE.": "Select three PDFs from the same FIE competition.", "Змагання": "Competitions", "Звіт імпорту та перевірки": "Import and Validation Report", "Рахунок фіналу може бути відсутнім у вихідному Tableau. У такому разі переможець визначається за місцями 1–2, але рахунок лишається порожнім.": "The final score may be missing from the source Tableau. In that case, the winner is determined from places 1–2, while the score remains blank.", "Як експортувати з Fencing Time Live": "How to export from Fencing Time Live", "Увійди у свій акаунт Fencing Time Live у Chrome.": "Sign in to your Fencing Time Live account in Chrome.", "На сторінках Pools, Tableau та Results запусти розширення Fencing Analytics V6 і збережи JSON.": "On the Pools, Tableau and Results pages, run the Fencing Analytics V6 extension and save the JSON files.", "Вибери всі три JSON-файли вище та натисни «Імпортувати».": "Select all three JSON files above and click “Import”.", "Мої спортсмени": "My Athletes", "Ім’я спортсмена": "Athlete name", "Електронна адреса": "Email address", "Додати до моїх спортсменів": "Add to my athletes", "Оновити список": "Refresh list", "Увійди як тренер, щоб керувати списком.": "Sign in as a coach to manage this list.", "Спортсмен": "Athlete", "Країна": "Country", "Група": "Pool", "Місце": "Place", "Пошук спортсмена": "Search athlete", "Етап": "Stage", "Усі етапи": "All stages", "Групи": "Pools", "DE / Tableau": "DE / Tableau", "Спортсмен 1": "Athlete 1", "Рахунок": "Score", "Спортсмен 2": "Athlete 2", "Переможець / статус": "Winner / Status", "🎥 Аналіз бою": "🎥 Bout Analysis", "Вибери бій у вкладці «Бої».": "Select a bout in the “Bouts” tab.", "Статистика ударів": "Hit Statistics", "Обери спортсмена": "Select an athlete", "Удари завдано": "Hits landed", "Удари отримано": "Hits received", "Розмічено подій": "Tagged events", "Розподіл за ситуацією": "Breakdown by situation", "Нанесені удари": "Hits landed", "Пропущені удари": "Hits received", "Атака": "Attack", "Середина доріжки": "Middle of the piste", "Захист": "Defense", "Результати проаналізованих боїв спортсмена": "Athlete’s analyzed bout results", "Тут відображаються лише бої, для яких у системі є збережений аналіз.": "Only bouts with a saved analysis are shown here.", "Виграні проаналізовані бої": "Analyzed bouts won", "Програні проаналізовані бої": "Analyzed bouts lost", "Виграні бої": "Bouts won", "Програні бої": "Bouts lost", "Усього боїв": "Total bouts", "Аналізи спортсменів на перевірці": "Athlete analyses pending review", "Тут окремо показані призначені бої, аналізи на перевірці, повернуті на доопрацювання та затверджені роботи.": "Analyses submitted by athletes and waiting for coach review.", "Мій кабінет спортсмена": "Athlete Dashboard", "Твої призначені бої, історія аналізів і особиста статистика.": "Your assigned bouts, analysis history and personal statistics.", "Оновити кабінет": "Refresh dashboard", "Завантаження кабінету…": "Loading dashboard…", "Моя статистика": "My Statistics", "Твій прогрес за збереженими боями та розміченими подіями.": "Your progress based on saved bouts and tagged events.", "Проаналізовані бої": "Analyzed bouts", "Усі бої": "All bouts", "Статистика проаналізованих боїв": "Analyzed bout statistics", "Перемоги": "Wins", "Різниця ударів": "Hit difference", "Ефективність за ситуаціями": "Effectiveness by situation", "Динаміка прогресу": "Progress over time", "Для порівняння потрібні дані щонайменше двох змагань.": "At least two competitions are required for comparison.", "Мої бої та аналізи": "My Bouts and Analyses", "Матеріали та дедлайн": "Materials and deadline", "Статус аналізу": "Analysis status", "Завантаження…": "Loading…", "Вітаємо!": "Welcome!", "Тип отриманого удару в атаці": "Type of hit received in attack", "Контр-атака": "Counter-attack", "Перехват-удар": "Intercepting hit", "Обговорення бою": "Bout discussion", "Спільний щоденник спортсмена й тренера": "Shared athlete and coach journal", "Закрито після затвердження": "Closed after approval", "Відкрито": "Open", "Оновити": "Refresh", "Поки немає повідомлень. Можна почати з короткого висновку після бою.": "No messages yet. Start with a short post-bout reflection.", "Напиши думки, висновки або запитання щодо бою…": "Write your thoughts, takeaways or questions about the bout…", "Надіслати": "Send", "Історія повідомлень доступна лише для читання.": "Message history is read-only.", "Обери «Обговорення» біля потрібного аналізу нижче.": "Choose “Discussion” next to the relevant analysis below.", "Збережи чернетку аналізу в хмарі, щоб розпочати обговорення.": "Save an analysis draft to the cloud to start the discussion.", "Обговорення": "Discussion", "Тренер": "Coach"};
  Object.assign(dict,{
+ "Календар FIE":"FIE Calendar",
+ "Офіційні змагання з шаблі серед чоловіків — Senior та Junior. Індивідуальні й командні події.":"Official men's sabre competitions — Senior and Junior. Individual and team events.",
+ "Повний календар FIE ↗":"Full FIE calendar ↗",
+ "Категорія":"Category",
+ "Senior + Junior":"Senior + Junior",
+ "Усі змагання":"All competitions",
+ "Пройшли":"Completed",
+ "Майбутні":"Upcoming",
+ "Пошук":"Search",
+ "Назва, місто або країна…":"Name, city or country…",
+ "Список сформовано за офіційними сторінками FIE та перевірено 1 грудня 2026 року. Посилання ведуть на сторінки турнірів FIE. Дати й склад календаря можуть змінюватися організаторами.":"This list is compiled from official FIE pages and verified on 1 December 2026. Links lead to FIE tournament pages. Dates and the calendar may change.",
+ "Індивідуально":"Individual",
+ "Командно":"Team",
+ "Senior":"Senior",
+ "Junior":"Junior",
+ "Змагань":"competitions",
+ "Немає змагань за вибраними фільтрами.":"No competitions match the selected filters.",
+ "Відкрити турнір на FIE ↗":"Open tournament on FIE ↗",
+ "Пройшло":"Completed",
+ "Попереду":"Upcoming",
+ "січень":"January","лютий":"February","березень":"March","квітень":"April","травень":"May","червень":"June","липень":"July","серпень":"August","вересень":"September","жовтень":"October","листопад":"November","грудень":"December",
+
  "Імпорт командної зустрічі — Fencing Time Live V6":"Import Team Matches — Fencing Time Live V6",
  "Завантаж один Tableau, один Results і всі JSON Match Details потрібних командних зустрічей з цього змагання. Кожен Match Details — окрема зустріч.":"Upload one Tableau file, one Results file, and all Match Details JSON files for the team matches you need from this competition. Each Match Details file represents one match.",
  "1. Tableau командного турніру":"1. Team tournament Tableau","2. Results командного турніру":"2. Team tournament Results",
@@ -1166,4 +1241,68 @@ $('exportMigrationBtn').addEventListener('click',()=>{
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply();
 })();
 </script>
+
+<script>
+(function(){
+ const events=[
+  {name:"Gand Satellite Tournament 2026",category:"Senior",start:"2026-09-12",end:"2026-09-13",place:"Gand, Belgium",individual:true,team:false,url:"https://fie.org/tournaments/2027/96"},
+  {name:"Oran World Cup 2026",category:"Senior",start:"2026-10-15",end:"2026-10-18",place:"Oran, Algeria",individual:true,team:true,url:"https://fie.org/tournaments/2026/113"},
+  {name:"Oran World Cup 2026",category:"Junior",start:"2026-10-22",end:"2026-10-25",place:"Oran, Algeria",individual:true,team:true,url:"https://fie.org/tournaments/2027/114"},
+  {name:"Dormagen World Cup 2026",category:"Junior",start:"2026-11-06",end:"2026-11-08",place:"Dormagen, Germany",individual:true,team:true,url:"https://fie.org/tournaments/2027/121"},
+  {name:"Cairo World Cup 2026",category:"Senior",start:"2026-11-12",end:"2026-11-15",place:"Cairo, Egypt",individual:true,team:true,url:"https://fie.org/tournaments/2027/122"},
+  {name:"Boston World Cup 2026",category:"Junior",start:"2026-11-26",end:"2026-11-29",place:"Boston, United States",individual:true,team:true,url:"https://fie.org/tournaments/2027/128"},
+  {name:"Orléans Grand Prix 2026",category:"Senior",start:"2026-12-03",end:"2026-12-05",place:"Orléans, France",individual:true,team:false,url:"https://fie.org/tournaments/2026/130"},
+  {name:"Busan World Cup 2026",category:"Junior",start:"2026-12-17",end:"2026-12-20",place:"Busan, Republic of Korea",individual:true,team:true,url:"https://fie.org/tournaments/2027/134"},
+  {name:"Tunis Grand Prix 2027",category:"Senior",start:"2027-01-15",end:"2027-01-17",place:"Tunis, Tunisia",individual:true,team:false,url:"https://fie.org/tournaments/2027/139"},
+  {name:"New Delhi World Cup 2027",category:"Junior",start:"2027-01-07",end:"2027-01-10",place:"New Delhi, India",individual:true,team:true,url:"https://fie.org/tournaments/2027/146"},
+  {name:"Plovdiv World Cup 2027",category:"Junior",start:"2027-01-21",end:"2027-01-24",place:"Plovdiv, Bulgaria",individual:true,team:true,url:"https://fie.org/tournaments/2027/141"},
+  {name:"Tashkent World Cup 2027",category:"Senior",start:"2027-01-28",end:"2027-01-31",place:"Tashkent, Uzbekistan",individual:true,team:true,url:"https://fie.org/tournaments/2027/173"},
+  {name:"Junior European Championships 2027",category:"Junior",start:"2027-02-01",end:"2027-02-14",place:"TBD, FIE",individual:true,team:true,url:"https://fie.org/tournaments/2027/147"},
+  {name:"Setif Junior African Championships 2027",category:"Junior",start:"2027-02-02",end:"2027-02-04",place:"Setif, Algeria",individual:true,team:true,url:"https://fie.org/tournaments/2027/150"},
+  {name:"Lima Junior Panamerican Championships 2027",category:"Junior",start:"2027-02-10",end:"2027-02-13",place:"Lima, Peru",individual:true,team:false,url:"https://fie.org/tournaments/2027/149"},
+  {name:"Padua World Cup 2027",category:"Senior",start:"2027-02-18",end:"2027-02-21",place:"Padua, Italy",individual:true,team:true,url:"https://fie.org/tournaments/2027/153"},
+  {name:"Ankara Junior & Cadet World Championships 2027",category:"Junior",start:"2027-04-01",end:"2027-04-09",place:"Ankara, Türkiye",individual:true,team:true,url:"https://fie.org/tournaments/2027/161"},
+  {name:"Seoul Grand Prix 2027",category:"Senior",start:"2027-04-30",end:"2027-05-02",place:"Seoul, Republic of Korea",individual:true,team:false,url:"https://fie.org/tournaments/2027/162"},
+  {name:"Asian Championships 2027",category:"Senior",start:"2027-05-29",end:"2027-06-09",place:"TBD, FIE",individual:true,team:true,url:"https://fie.org/tournaments/2027/167"},
+  {name:"European Championships 2027",category:"Senior",start:"2027-05-29",end:"2027-06-09",place:"TBD, FIE",individual:true,team:true,url:"https://fie.org/tournaments/2027/165"},
+  {name:"Tashkent World Championships 2027",category:"Senior",start:"2027-07-20",end:"2027-07-28",place:"Tashkent, Uzbekistan",individual:true,team:true,url:"https://fie.org/tournaments/2027/169"}
+ ];
+ const $=id=>document.getElementById(id);
+ const monthNames=["січень","лютий","березень","квітень","травень","червень","липень","серпень","вересень","жовтень","листопад","грудень"];
+ const monthEn=["January","February","March","April","May","June","July","August","September","October","November","December"];
+ const locale=()=>document.documentElement.lang==="en"?"en":"uk";
+ const tr=(uk,en)=>locale()==="en"?en:uk;
+ const dateFmt=(d)=>new Date(d+"T12:00:00").toLocaleDateString(locale()==="en"?"en-GB":"uk-UA",{day:"2-digit",month:"short"});
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function render(){
+  const cat=$("fieCategoryFilter")?.value||"all",status=$("fieStatusFilter")?.value||"all",q=($("fieSearch")?.value||"").trim().toLowerCase();
+  const now=new Date();now.setHours(0,0,0,0);
+  const filtered=events.filter(e=>{
+   const st=new Date(e.end+"T23:59:59");const past=st<now;
+   return (cat==="all"||e.category===cat)&&(status==="all"||(status==="past"&&past)||(status==="upcoming"&&!past))&&(!q||`${e.name} ${e.place} ${e.category}`.toLowerCase().includes(q));
+  }).sort((a,b)=>a.start.localeCompare(b.start)||a.name.localeCompare(b.name));
+  const summary=$("fieCalendarSummary");
+  if(summary)summary.textContent=tr("Знайдено","Found")+" "+filtered.length+" "+tr("змагань","competitions")+" · "+tr("Senior","Senior")+": "+filtered.filter(e=>e.category==="Senior").length+" · "+tr("Junior","Junior")+": "+filtered.filter(e=>e.category==="Junior").length;
+  const list=$("fieCalendarList");if(!list)return;
+  if(!filtered.length){list.innerHTML=`<div class="fie-calendar-empty">${tr("Немає змагань за вибраними фільтрами.","No competitions match the selected filters.")}</div>`;return;}
+  let html="",lastMonth="";
+  filtered.forEach(e=>{
+   const d=new Date(e.start+"T12:00:00"),monthKey=e.start.slice(0,7);
+   if(monthKey!==lastMonth){const m=locale()==="en"?monthEn[d.getMonth()]:monthNames[d.getMonth()];html+=`<div class="fie-calendar-month">${m} ${d.getFullYear()}</div>`;lastMonth=monthKey;}
+   const past=new Date(e.end+"T23:59:59")<now;
+   const type=tr("Пройшло","Completed");
+   const statusLabel=past?type:tr("Попереду","Upcoming");
+   const tags=`<span class="fie-event-tag">${esc(e.category)}</span><span class="fie-event-tag">${tr("Чоловіча шабля","Men's Sabre")}</span>${e.individual?`<span class="fie-event-tag">${tr("Індивідуально","Individual")}</span>`:""}${e.team?`<span class="fie-event-tag">${tr("Командно","Team")}</span>`:""}`;
+   html+=`<article class="fie-event-row"><div class="fie-event-date">${dateFmt(e.start)}${e.start!==e.end?" – "+dateFmt(e.end):""}<small>${d.getFullYear()}</small></div><div class="fie-event-main"><div class="fie-event-title">${esc(e.name)}</div><div class="fie-event-meta">${esc(e.place)}</div><div class="fie-event-tags">${tags}</div></div><div><span class="fie-event-status ${past?"past":"upcoming"}">${statusLabel}</span><br><a class="fie-event-link" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${tr("Відкрити турнір на FIE ↗","Open tournament on FIE ↗")}</a></div></article>`;
+  });
+  list.innerHTML=html;
+ }
+ ["fieCategoryFilter","fieStatusFilter","fieSearch"].forEach(id=>$(id)?.addEventListener("input",render));
+ document.querySelector('nav button[data-tab="fieCalendar"]')?.addEventListener("click",render);
+ window.addEventListener("storage",e=>{if(e.key==="fa-language")render();});
+ const langBtn=$("languageToggle");langBtn?.addEventListener("click",()=>setTimeout(render,0));
+ render();
+})();
+</script>
+
 </body></html>
