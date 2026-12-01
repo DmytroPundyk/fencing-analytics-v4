@@ -635,13 +635,51 @@ async function deleteBoutAssignment(assignmentId){
 
 async function openCoachReviewBout(competitionId,boutKeyValue){
  try{
-  const {data,error}=await supabaseClient.from('competitions').select('id,raw_data,name').eq('id',competitionId).single();if(error)throw error;
-  if(!data.raw_data||!Array.isArray(data.raw_data.matches))throw new Error('У змаганні немає даних V4.');
-  state.cloudCompetitionId=data.id;state.data=data.raw_data;state.events=Array.isArray(data.raw_data.local_events)?data.raw_data.local_events:[];
-  state.selectedBoutKey=boutKeyValue;await syncNormalizedCompetition();
-  const idx=(state.data.matches||[]).findIndex(b=>boutKey(b)===boutKeyValue);if(idx<0)throw new Error('Бій не знайдено в даних змагання.');
-  renderAll();openBout(idx);await refreshCloudAnalyses();
- }catch(e){coachReviewStatus('Не вдалося відкрити бій: '+e.message,'err')}
+  if(!state.cloudUser||state.cloudRole!=='coach')throw new Error('Увійди в акаунт тренера, щоб відкрити бій.');
+  const {data:competition,error:competitionError}=await supabaseClient.from('competitions').select('id,raw_data,name').eq('id',competitionId).single();
+  if(competitionError)throw competitionError;
+  let raw=competition?.raw_data&&Array.isArray(competition.raw_data.matches)?competition.raw_data:null;
+  let bout=raw?.matches?.find(b=>boutKey(b)===boutKeyValue)||null;
+  let boutRow=null;
+  // Older imports and some cloud-saved competitions keep the canonical bout in
+  // competition_bouts.bout_data even when raw_data.matches is absent or stale.
+  if(!bout){
+   const {data:row,error:rowError}=await supabaseClient.from('competition_bouts')
+    .select('id,competition_id,bout_key,bout_data')
+    .eq('competition_id',competitionId).eq('bout_key',boutKeyValue).maybeSingle();
+   if(rowError)throw rowError;
+   boutRow=row;
+   if(!boutRow?.bout_data)throw new Error('Бій не знайдено ні в даних змагання, ні в хмарному списку боїв.');
+   bout={...boutRow.bout_data};
+   // Rebuild the exact key identity so opening this single cloud row never
+   // creates a duplicate normalized bout when syncNormalizedCompetition runs.
+   const splitAt=String(boutKeyValue).lastIndexOf('::');
+   const keyCompetitionName=splitAt>=0?String(boutKeyValue).slice(0,splitAt):(competition.name||'Змагання');
+   const keyBoutId=splitAt>=0?String(boutKeyValue).slice(splitAt+2):bout.id;
+   if(keyBoutId)bout.id=keyBoutId;
+   raw={...(raw||{}),competition:{...((raw||{}).competition||{}),name:keyCompetitionName},athletes:(raw||{}).athletes||[],matches:[bout],local_events:(raw||{}).local_events||[]};
+  }
+  if(!bout)throw new Error('Не вдалося відновити дані бою.');
+  state.cloudCompetitionId=competition.id;
+  state.data=raw||{competition:{name:competition.name||'Змагання'},athletes:[],matches:[bout],local_events:[]};
+  state.events=Array.isArray(state.data.local_events)?state.data.local_events:[];
+  state.selectedBoutKey=boutKeyValue;
+  state.athleteMode=false;
+  state.currentAssignment=null;
+  state.cloudBoutIds={};
+  if(boutRow)state.cloudBoutIds[boutKeyValue]=boutRow.id;
+  else await syncNormalizedCompetition();
+  const idx=(state.data.matches||[]).findIndex(b=>boutKey(b)===boutKeyValue);
+  if(idx<0)throw new Error('Бій знайдено в хмарі, але не вдалося зіставити його ідентифікатор.');
+  renderAll();
+  openBout(idx);
+  // Keep the already-existing cloud row ID for this bout; do not insert a new row.
+  if(boutRow)state.cloudBoutIds[boutKeyValue]=boutRow.id;
+  await refreshCloudAnalyses();
+  coachReviewStatus('Бій відкрито. Дані завантажено з '+(boutRow?'хмарного запису бою.':'змагання.') ,'ok');
+ }catch(e){
+  coachReviewStatus('Не вдалося відкрити бій: '+e.message,'err');
+ }
 }
 async function refreshCloudAnalyses(){const box=$('cloudBoutAnalyses');if(!box||!state.cloudUser||!state.selectedBoutKey||!state.cloudCompetitionId){if(box)box.innerHTML='<p class="muted">Увійди та відкрий бій, щоб переглядати хмарні аналізи.</p>';return;}try{const boutId=state.cloudBoutIds[state.selectedBoutKey]||(await syncNormalizedCompetition(),state.cloudBoutIds[state.selectedBoutKey]);if(!boutId){box.innerHTML='<p class="muted">Спочатку збережи змагання в хмару.</p>';return;}const {data,error}=await supabaseClient.from('bout_analyses').select('id,athlete_user_id,status,version,events,review_comment,created_at').eq('bout_id',boutId).order('created_at',{ascending:false});if(error)throw error;box.innerHTML=(data||[]).length?'<div class="scroll"><table><thead><tr><th>Автор ID</th><th>Статус</th><th>Версія</th><th>Події аналізу</th><th>Коментар тренера</th><th>Дія</th></tr></thead><tbody>'+(data||[]).map(a=>`<tr><td class="small">${esc(a.athlete_user_id===state.cloudUser.id?'Це твій акаунт':a.athlete_user_id.slice(0,8)+'…')}</td><td>${esc(a.status)}</td><td>${esc(a.version)}</td><td>${(a.events||[]).length?'<details><summary>'+((a.events||[]).length)+' подій</summary><ul>'+a.events.map(e=>'<li>'+esc([e.time,e.athlete,e.action,e.zone,e.zoneDetail,e.note].filter(Boolean).join(' · '))+'</li>').join('')+'</ul></details>':'0'}</td><td>${esc(a.review_comment||'—')}</td><td>${(state.cloudRole==='coach'||a.athlete_user_id===state.cloudUser.id)?`<button onclick="loadBoutChat('${a.id}','${a.status}')">Обговорення</button> `:''}${state.cloudRole==='coach'?`${a.status==='submitted'?`<button onclick="reviewCloudAnalysis('${a.id}','approved')">Затвердити</button> <button onclick="reviewCloudAnalysis('${a.id}','revision')">На доопрацювання</button> `:''}<button class="danger" onclick="deleteCloudAnalysis('${a.id}')">Видалити</button>`:'—'}</td></tr>`).join('')+'</tbody></table></div>':'<p class="muted">Для цього бою ще немає хмарних аналізів.</p>';}catch(e){box.innerHTML=`<p class="status err">Не вдалося завантажити аналізи: ${esc(e.message)}</p>`;}}
 function eventSignature(e){return JSON.stringify([e?.boutKey||'',e?.athlete||'',e?.time||'',e?.action||'',e?.zone||'',e?.zoneDetail||'',e?.note||'']);}
