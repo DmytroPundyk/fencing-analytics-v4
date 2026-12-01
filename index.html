@@ -145,6 +145,11 @@ nav .nav-language-toggle{position:static!important;display:inline-flex!important
 .fie-calendar-note{margin-top:18px}
 @media(max-width:760px){.fie-calendar-controls{grid-template-columns:1fr 1fr}.fie-search-label{grid-column:1/-1}.fie-event-row{grid-template-columns:82px minmax(0,1fr);gap:9px;padding:12px}.fie-event-row>.fie-event-link{grid-column:2;justify-self:start}.fie-event-status{grid-column:2;justify-self:start}.fie-calendar-head .btn{width:100%;justify-content:center}}
 @media(max-width:430px){.fie-calendar-controls{grid-template-columns:1fr}.fie-search-label{grid-column:auto}.fie-event-row{grid-template-columns:1fr}.fie-event-row>.fie-event-link,.fie-event-status{grid-column:1}.fie-event-date small{display:inline;margin-left:6px}}
+
+.fie-calendar-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.fie-calendar-actions .btn{white-space:nowrap}
+.fie-calendar-updated{font-size:11px;color:var(--muted,#9fb0c3);margin:-6px 0 12px}
+@media(max-width:760px){.fie-calendar-actions{width:100%}.fie-calendar-actions .btn{flex:1;justify-content:center}}
 </style>
 </head>
 <body>
@@ -216,7 +221,7 @@ nav .nav-language-toggle{position:static!important;display:inline-flex!important
   <div class="fie-calendar-head">
    <div><div class="eyebrow">FIE · SEASON 2026–2027</div><h2>Календар FIE</h2>
    <p class="muted">Офіційні змагання з шаблі серед чоловіків — Senior та Junior. Індивідуальні й командні події.</p></div>
-   <a class="btn secondary" href="https://fie.org/events/" target="_blank" rel="noopener noreferrer">Повний календар FIE ↗</a>
+   <div class="fie-calendar-actions"><button class="btn primary" type="button" id="fieRefreshBtn">Оновити календар FIE ↻</button><a class="btn secondary" href="https://fie.org/events/" target="_blank" rel="noopener noreferrer">Повний календар FIE ↗</a></div>
   </div>
   <div class="fie-calendar-controls">
    <label>Категорія
@@ -229,7 +234,7 @@ nav .nav-language-toggle{position:static!important;display:inline-flex!important
     <input id="fieSearch" type="search" placeholder="Назва, місто або країна…">
    </label>
   </div>
-  <div class="fie-calendar-summary" id="fieCalendarSummary" aria-live="polite"></div>
+  <div class="fie-calendar-summary" id="fieCalendarSummary" aria-live="polite"></div><div class="fie-calendar-updated" id="fieCalendarUpdated"></div>
   <div id="fieCalendarList" class="fie-calendar-list"></div>
   <p class="hint fie-calendar-note">Список сформовано за офіційними сторінками FIE та перевірено 1 грудня 2026 року. Посилання ведуть на сторінки турнірів FIE. Дати й склад календаря можуть змінюватися організаторами.</p>
  </div>
@@ -288,7 +293,7 @@ const shareParams=new URLSearchParams(location.search);state.sharedBoutKey=share
 // Supabase project connection. The publishable key is safe for browser use when RLS is configured.
 const SUPABASE_URL='https://dfmpwcqmxxfjluyzjfrw.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_d3h3pslimRXrytPy4ngAkA_qJAwqrEq';
-const supabaseClient=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
+const supabaseClient=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;window.supabaseClient=supabaseClient;
 
 try{state.events=JSON.parse(localStorage.getItem(LS_EVENTS)||'[]')}catch(e){state.events=[]}
 // Small DOM/data helpers: element lookup, text normalization, HTML escaping, and athlete-name matching.
@@ -1244,64 +1249,62 @@ $('exportMigrationBtn').addEventListener('click',()=>{
 
 <script>
 (function(){
- const events=[
-  {name:"Gand Satellite Tournament 2026",category:"Senior",start:"2026-09-12",end:"2026-09-13",place:"Gand, Belgium",individual:true,team:false,url:"https://fie.org/tournaments/2027/96"},
-  {name:"Oran World Cup 2026",category:"Senior",start:"2026-10-15",end:"2026-10-18",place:"Oran, Algeria",individual:true,team:true,url:"https://fie.org/tournaments/2026/113"},
-  {name:"Oran World Cup 2026",category:"Junior",start:"2026-10-22",end:"2026-10-25",place:"Oran, Algeria",individual:true,team:true,url:"https://fie.org/tournaments/2027/114"},
-  {name:"Dormagen World Cup 2026",category:"Junior",start:"2026-11-06",end:"2026-11-08",place:"Dormagen, Germany",individual:true,team:true,url:"https://fie.org/tournaments/2027/121"},
-  {name:"Cairo World Cup 2026",category:"Senior",start:"2026-11-12",end:"2026-11-15",place:"Cairo, Egypt",individual:true,team:true,url:"https://fie.org/tournaments/2027/122"},
-  {name:"Boston World Cup 2026",category:"Junior",start:"2026-11-26",end:"2026-11-29",place:"Boston, United States",individual:true,team:true,url:"https://fie.org/tournaments/2027/128"},
-  {name:"Orléans Grand Prix 2026",category:"Senior",start:"2026-12-03",end:"2026-12-05",place:"Orléans, France",individual:true,team:false,url:"https://fie.org/tournaments/2026/130"},
-  {name:"Busan World Cup 2026",category:"Junior",start:"2026-12-17",end:"2026-12-20",place:"Busan, Republic of Korea",individual:true,team:true,url:"https://fie.org/tournaments/2027/134"},
-  {name:"Tunis Grand Prix 2027",category:"Senior",start:"2027-01-15",end:"2027-01-17",place:"Tunis, Tunisia",individual:true,team:false,url:"https://fie.org/tournaments/2027/139"},
-  {name:"New Delhi World Cup 2027",category:"Junior",start:"2027-01-07",end:"2027-01-10",place:"New Delhi, India",individual:true,team:true,url:"https://fie.org/tournaments/2027/146"},
-  {name:"Plovdiv World Cup 2027",category:"Junior",start:"2027-01-21",end:"2027-01-24",place:"Plovdiv, Bulgaria",individual:true,team:true,url:"https://fie.org/tournaments/2027/141"},
-  {name:"Tashkent World Cup 2027",category:"Senior",start:"2027-01-28",end:"2027-01-31",place:"Tashkent, Uzbekistan",individual:true,team:true,url:"https://fie.org/tournaments/2027/173"},
-  {name:"Junior European Championships 2027",category:"Junior",start:"2027-02-01",end:"2027-02-14",place:"TBD, FIE",individual:true,team:true,url:"https://fie.org/tournaments/2027/147"},
-  {name:"Setif Junior African Championships 2027",category:"Junior",start:"2027-02-02",end:"2027-02-04",place:"Setif, Algeria",individual:true,team:true,url:"https://fie.org/tournaments/2027/150"},
-  {name:"Lima Junior Panamerican Championships 2027",category:"Junior",start:"2027-02-10",end:"2027-02-13",place:"Lima, Peru",individual:true,team:false,url:"https://fie.org/tournaments/2027/149"},
-  {name:"Padua World Cup 2027",category:"Senior",start:"2027-02-18",end:"2027-02-21",place:"Padua, Italy",individual:true,team:true,url:"https://fie.org/tournaments/2027/153"},
-  {name:"Ankara Junior & Cadet World Championships 2027",category:"Junior",start:"2027-04-01",end:"2027-04-09",place:"Ankara, Türkiye",individual:true,team:true,url:"https://fie.org/tournaments/2027/161"},
-  {name:"Seoul Grand Prix 2027",category:"Senior",start:"2027-04-30",end:"2027-05-02",place:"Seoul, Republic of Korea",individual:true,team:false,url:"https://fie.org/tournaments/2027/162"},
-  {name:"Asian Championships 2027",category:"Senior",start:"2027-05-29",end:"2027-06-09",place:"TBD, FIE",individual:true,team:true,url:"https://fie.org/tournaments/2027/167"},
-  {name:"European Championships 2027",category:"Senior",start:"2027-05-29",end:"2027-06-09",place:"TBD, FIE",individual:true,team:true,url:"https://fie.org/tournaments/2027/165"},
-  {name:"Tashkent World Championships 2027",category:"Senior",start:"2027-07-20",end:"2027-07-28",place:"Tashkent, Uzbekistan",individual:true,team:true,url:"https://fie.org/tournaments/2027/169"}
- ];
  const $=id=>document.getElementById(id);
- const monthNames=["січень","лютий","березень","квітень","травень","червень","липень","серпень","вересень","жовтень","листопад","грудень"];
+ let events=[],lastUpdated=null,loading=false;
+ const monthUk=["січень","лютий","березень","квітень","травень","червень","липень","серпень","вересень","жовтень","листопад","грудень"];
  const monthEn=["January","February","March","April","May","June","July","August","September","October","November","December"];
  const locale=()=>document.documentElement.lang==="en"?"en":"uk";
  const tr=(uk,en)=>locale()==="en"?en:uk;
- const dateFmt=(d)=>new Date(d+"T12:00:00").toLocaleDateString(locale()==="en"?"en-GB":"uk-UA",{day:"2-digit",month:"short"});
- const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const dateFmt=d=>d?new Date(d+"T12:00:00").toLocaleDateString(locale()==="en"?"en-GB":"uk-UA",{day:"2-digit",month:"short"}):"";
+ function setStatus(text){const el=$("fieCalendarUpdated");if(el)el.textContent=text;}
+ async function loadCalendar(){
+  if(!window.supabaseClient){setStatus(tr("Немає підключення до Supabase.","Supabase connection unavailable."));return;}
+  const {data,error}=await window.supabaseClient.from("fie_calendar_events").select("id,tournament_url,name,start_date,end_date,city,country,category,weapon,gender,has_individual,has_team,updated_at").order("start_date",{ascending:true});
+  if(error)throw error;
+  events=(data||[]).map(e=>({...e,start:e.start_date,end:e.end_date,place:[e.city,e.country].filter(Boolean).join(", ")}));
+  lastUpdated=events.reduce((v,e)=>!v||e.updated_at>v?e.updated_at:v,null);
+  if(lastUpdated){const d=new Date(lastUpdated);setStatus(tr("Останнє оновлення: ","Last updated: ")+d.toLocaleString(locale()==="en"?"en-GB":"uk-UA"));}
+  else setStatus(tr("Календар ще не синхронізовано.","Calendar has not been synchronized yet."));
+  render();
+ }
+ async function refreshCalendar(){
+  if(loading)return;loading=true;const b=$("fieRefreshBtn");if(b){b.disabled=true;b.textContent=tr("Оновлюю…","Refreshing…");}
+  setStatus(tr("Отримую актуальні дані з FIE…","Fetching current data from FIE…"));
+  try{
+   const {data,error}=await window.supabaseClient.functions.invoke("fie-calendar-sync",{body:{}});
+   if(error)throw error;
+   if(!data?.ok)throw new Error(data?.error||"FIE sync failed");
+   await loadCalendar();
+   setStatus(tr("Оновлено: ","Updated: ")+data.received+" "+tr("подій · опрацьовано ","events · scanned ")+data.tournaments_scanned+" "+tr("турнірів на ","tournaments across ")+(data.pages?.length||1)+" "+tr("сторінках · ","pages · ")+new Date(data.updated_at).toLocaleString(locale()==="en"?"en-GB":"uk-UA"));
+  }catch(e){setStatus(tr("Не вдалося оновити календар: ","Calendar update failed: ")+(e?.message||String(e)));}
+  finally{loading=false;if(b){b.disabled=false;b.textContent=tr("Оновити календар FIE ↻","Refresh FIE calendar ↻");}}
+ }
  function render(){
   const cat=$("fieCategoryFilter")?.value||"all",status=$("fieStatusFilter")?.value||"all",q=($("fieSearch")?.value||"").trim().toLowerCase();
   const now=new Date();now.setHours(0,0,0,0);
-  const filtered=events.filter(e=>{
-   const st=new Date(e.end+"T23:59:59");const past=st<now;
-   return (cat==="all"||e.category===cat)&&(status==="all"||(status==="past"&&past)||(status==="upcoming"&&!past))&&(!q||`${e.name} ${e.place} ${e.category}`.toLowerCase().includes(q));
-  }).sort((a,b)=>a.start.localeCompare(b.start)||a.name.localeCompare(b.name));
+  const filtered=events.filter(e=>{const st=e.end?new Date(e.end+"T23:59:59"):null;const past=st&&st<now;return(cat==="all"||e.category===cat)&&(status==="all"||(status==="past"&&past)||(status==="upcoming"&&!past))&&(!q||`${e.name} ${e.place} ${e.category}`.toLowerCase().includes(q));});
   const summary=$("fieCalendarSummary");
-  if(summary)summary.textContent=tr("Знайдено","Found")+" "+filtered.length+" "+tr("змагань","competitions")+" · "+tr("Senior","Senior")+": "+filtered.filter(e=>e.category==="Senior").length+" · "+tr("Junior","Junior")+": "+filtered.filter(e=>e.category==="Junior").length;
+  if(summary)summary.textContent=tr("Знайдено ","Found ")+filtered.length+" "+tr("змагань","competitions")+" · Senior: "+filtered.filter(e=>e.category==="Senior").length+" · Junior: "+filtered.filter(e=>e.category==="Junior").length;
   const list=$("fieCalendarList");if(!list)return;
-  if(!filtered.length){list.innerHTML=`<div class="fie-calendar-empty">${tr("Немає змагань за вибраними фільтрами.","No competitions match the selected filters.")}</div>`;return;}
+  if(!filtered.length){list.innerHTML=`<div class="fie-calendar-empty">${tr("Немає змагань за вибраними фільтрами. Натисни «Оновити календар FIE».","No competitions match the selected filters. Click “Refresh FIE calendar”.")}</div>`;return;}
   let html="",lastMonth="";
   filtered.forEach(e=>{
-   const d=new Date(e.start+"T12:00:00"),monthKey=e.start.slice(0,7);
-   if(monthKey!==lastMonth){const m=locale()==="en"?monthEn[d.getMonth()]:monthNames[d.getMonth()];html+=`<div class="fie-calendar-month">${m} ${d.getFullYear()}</div>`;lastMonth=monthKey;}
-   const past=new Date(e.end+"T23:59:59")<now;
-   const type=tr("Пройшло","Completed");
-   const statusLabel=past?type:tr("Попереду","Upcoming");
-   const tags=`<span class="fie-event-tag">${esc(e.category)}</span><span class="fie-event-tag">${tr("Чоловіча шабля","Men's Sabre")}</span>${e.individual?`<span class="fie-event-tag">${tr("Індивідуально","Individual")}</span>`:""}${e.team?`<span class="fie-event-tag">${tr("Командно","Team")}</span>`:""}`;
-   html+=`<article class="fie-event-row"><div class="fie-event-date">${dateFmt(e.start)}${e.start!==e.end?" – "+dateFmt(e.end):""}<small>${d.getFullYear()}</small></div><div class="fie-event-main"><div class="fie-event-title">${esc(e.name)}</div><div class="fie-event-meta">${esc(e.place)}</div><div class="fie-event-tags">${tags}</div></div><div><span class="fie-event-status ${past?"past":"upcoming"}">${statusLabel}</span><br><a class="fie-event-link" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${tr("Відкрити турнір на FIE ↗","Open tournament on FIE ↗")}</a></div></article>`;
+   const d=e.start?new Date(e.start+"T12:00:00"):null,monthKey=e.start?e.start.slice(0,7):"unknown";
+   if(monthKey!==lastMonth){const m=d?(locale()==="en"?monthEn[d.getMonth()]:monthUk[d.getMonth()]):tr("Дата невідома","Date unknown");html+=`<div class="fie-calendar-month">${m}${d?" "+d.getFullYear():""}</div>`;lastMonth=monthKey;}
+   const past=e.end?new Date(e.end+"T23:59:59")<now:false;
+   const tags=`<span class="fie-event-tag">${esc(e.category)}</span><span class="fie-event-tag">${tr("Чоловіча шабля","Men's Sabre")}</span>${e.has_individual?`<span class="fie-event-tag">${tr("Індивідуально","Individual")}</span>`:""}${e.has_team?`<span class="fie-event-tag">${tr("Командно","Team")}</span>`:""}`;
+   const range=e.start?dateFmt(e.start)+(e.end&&e.end!==e.start?" – "+dateFmt(e.end):""):"";
+   html+=`<article class="fie-event-row"><div class="fie-event-date">${range||tr("Дата уточнюється","Date TBA")}<small>${d?d.getFullYear():""}</small></div><div class="fie-event-main"><div class="fie-event-title">${esc(e.name)}</div><div class="fie-event-meta">${esc(e.place||"")}</div><div class="fie-event-tags">${tags}</div></div><div><span class="fie-event-status ${past?"past":"upcoming"}">${past?tr("Пройшло","Completed"):tr("Майбутнє","Upcoming")}</span><br><a class="fie-event-link" href="${esc(e.tournament_url)}" target="_blank" rel="noopener noreferrer">${tr("Відкрити турнір на FIE ↗","Open tournament on FIE ↗")}</a></div></article>`;
   });
   list.innerHTML=html;
  }
  ["fieCategoryFilter","fieStatusFilter","fieSearch"].forEach(id=>$(id)?.addEventListener("input",render));
- document.querySelector('nav button[data-tab="fieCalendar"]')?.addEventListener("click",render);
- window.addEventListener("storage",e=>{if(e.key==="fa-language")render();});
- const langBtn=$("languageToggle");langBtn?.addEventListener("click",()=>setTimeout(render,0));
- render();
+ $("fieRefreshBtn")?.addEventListener("click",refreshCalendar);
+ document.querySelector('nav button[data-tab="fieCalendar"]')?.addEventListener("click",()=>loadCalendar().catch(e=>setStatus(e.message)));
+ $("languageToggle")?.addEventListener("click",()=>setTimeout(render,50));
+ document.addEventListener("DOMContentLoaded",()=>loadCalendar().catch(e=>setStatus(e.message)));
+ if(document.readyState!=="loading")loadCalendar().catch(e=>setStatus(e.message));
 })();
 </script>
 
