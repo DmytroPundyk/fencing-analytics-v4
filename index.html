@@ -148,6 +148,8 @@ nav .nav-language-toggle{position:static!important;display:inline-flex!important
 
 .fie-calendar-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 .fie-calendar-actions .btn{white-space:nowrap}
+.fie-calendar-actions .fie-external-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border:1px solid #294354;border-radius:8px;background:#edf2f5;color:#183342;font-weight:700;font-size:14px;text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
+.fie-calendar-actions .fie-external-link:hover{background:#dce8ed;border-color:#176b78;transform:translateY(-1px)}
 .fie-calendar-updated{font-size:11px;color:var(--muted,#9fb0c3);margin:-6px 0 12px}
 @media(max-width:760px){.fie-calendar-actions{width:100%}.fie-calendar-actions .btn{flex:1;justify-content:center}}
 </style>
@@ -221,7 +223,7 @@ nav .nav-language-toggle{position:static!important;display:inline-flex!important
   <div class="fie-calendar-head">
    <div><div class="eyebrow" id="fieSeasonEyebrow">FIE · SEASON 2026–2027</div><h2>Календар FIE</h2>
    <p class="muted">Офіційні змагання з шаблі серед чоловіків — Senior та Junior. Індивідуальні й командні події.</p></div>
-   <div class="fie-calendar-actions"><button class="btn primary" type="button" id="fieRefreshBtn">Оновити календар FIE ↻</button><a class="btn secondary" href="https://fie.org/events/" target="_blank" rel="noopener noreferrer">Повний календар FIE ↗</a></div>
+   <div class="fie-calendar-actions"><button class="btn primary" type="button" id="fieRefreshBtn">Оновити календар FIE ↻</button><a class="fie-external-link" href="https://fie.org/events/" target="_blank" rel="noopener noreferrer">Повний календар FIE ↗</a></div>
   </div>
   <div class="fie-calendar-controls">
    <label>Сезон
