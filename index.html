@@ -77,12 +77,48 @@ nav .nav-language-toggle{position:static!important;display:inline-flex!important
 @media(max-width:600px){.chat-message{max-width:94%}.bout-chat-compose{flex-direction:column;align-items:stretch}.bout-chat-compose button{width:100%}}
 
 .stats-accordion{background:#17283d;border:1px solid #354a63;border-radius:13px;overflow:hidden;margin:10px 0}.stats-accordion>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:15px 17px}.stats-accordion>summary::-webkit-details-marker{display:none}.stats-accordion>summary:after{content:'⌄';margin-left:auto;color:#8fa9bd;font-size:20px;transition:transform .15s}.stats-accordion[open]>summary:after{transform:rotate(180deg)}.stats-accordion-title{font-weight:750;color:#e8f1fb}.stats-accordion-total{margin-left:auto;color:#22d3c5;font-size:25px;font-weight:850;font-variant-numeric:tabular-nums}.stats-accordion-content{padding:0 16px 14px}.stats-category-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px;border-top:1px solid #30445d;color:#c2d0df}.stats-category-value{font-weight:750;color:#22d3c5;white-space:nowrap;font-variant-numeric:tabular-nums}.stats-subtypes{margin:5px 0 4px 12px;border-left:2px solid #2b8290;padding-left:12px}.stats-subtypes summary{cursor:pointer;color:#91a9bd;font-size:12px;padding:8px 0;list-style:none}.stats-subtypes summary:after{content:'＋';float:right}.stats-subtypes[open] summary:after{content:'−'}.stats-subtypes .stats-category-row{font-size:13px}.stats-accordion-note{font-size:11px;color:#8298ae;margin:9px 0 0}.attack-balance-card{margin:14px 0 4px;padding:15px 17px;background:#17283d;border:1px solid #354a63;border-radius:13px}.attack-balance-card h3,.attack-balance-card h4{margin:0 0 6px}.attack-balance-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;border-top:1px solid #30445d;color:#c2d0df}.attack-balance-row strong{font-size:22px;font-weight:850;white-space:nowrap;font-variant-numeric:tabular-nums}.attack-balance-positive{color:#4ade80!important}.attack-balance-negative{color:#fb7185!important}.attack-balance-neutral{color:#9fb2c7!important}.stats-accordion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.athlete-stats-card .stats-accordion{margin:0}.stats-accordion[open]>summary{border-bottom:1px solid #30445d}@media(max-width:600px){.stats-accordion-grid{grid-template-columns:1fr}.stats-accordion-total{font-size:22px}}
+/* FIE season calendar */
+.fie-calendar-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.fie-calendar-head h2{margin:4px 0 6px}
+.fie-calendar-head .btn{white-space:nowrap;text-decoration:none}
+.fie-calendar-controls{display:grid;grid-template-columns:180px 180px minmax(220px,1fr);gap:12px;margin:20px 0 14px;align-items:end}
+.fie-calendar-controls label{display:grid;gap:6px;font-weight:650;font-size:13px}
+.fie-calendar-controls input,.fie-calendar-controls select{width:100%;min-width:0}
+.fie-calendar-summary{color:var(--muted,#9fb0c3);font-size:13px;margin:8px 0 14px}
+.fie-calendar-list{display:grid;gap:10px}
+.fie-calendar-month{font-size:15px;font-weight:800;margin:15px 0 2px;color:var(--text,#edf4ff)}
+.fie-event-row{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--border,#3a526e);border-radius:13px;background:rgba(255,255,255,.025)}
+.fie-event-date{font-weight:800;font-size:14px;line-height:1.35}
+.fie-event-date small{display:block;font-size:11px;color:var(--muted,#9fb0c3);font-weight:600;margin-top:4px}
+.fie-event-main{min-width:0}
+.fie-event-title{font-weight:800;font-size:15px;margin-bottom:4px}
+.fie-event-meta{color:var(--muted,#9fb0c3);font-size:12px;line-height:1.5}
+.fie-event-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.fie-event-tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;background:rgba(66,196,183,.12);color:#65d7c8;font-size:11px;font-weight:750}
+.fie-event-status{font-size:11px;font-weight:750;padding:5px 9px;border-radius:99px;white-space:nowrap}
+.fie-event-status.past{background:rgba(148,163,184,.14);color:#b6c5d7}
+.fie-event-status.upcoming{background:rgba(48,190,146,.14);color:#69dfb7}
+.fie-event-link{display:inline-flex;align-items:center;gap:5px;color:#70d9cc;text-decoration:none;font-weight:750;font-size:12px;white-space:nowrap}
+.fie-event-link:hover{text-decoration:underline}
+.fie-calendar-empty{padding:24px;border:1px dashed var(--border,#3a526e);border-radius:12px;text-align:center;color:var(--muted,#9fb0c3)}
+.fie-calendar-note{margin-top:18px}
+@media(max-width:760px){.fie-calendar-controls{grid-template-columns:1fr 1fr}.fie-search-label{grid-column:1/-1}.fie-event-row{grid-template-columns:82px minmax(0,1fr);gap:9px;padding:12px}.fie-event-row>.fie-event-link{grid-column:2;justify-self:start}.fie-event-status{grid-column:2;justify-self:start}.fie-calendar-head .btn{width:100%;justify-content:center}}
+@media(max-width:430px){.fie-calendar-controls{grid-template-columns:1fr}.fie-search-label{grid-column:auto}.fie-event-row{grid-template-columns:1fr}.fie-event-row>.fie-event-link,.fie-event-status{grid-column:1}.fie-event-date small{display:inline;margin-left:6px}}
+
+.fie-calendar-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.fie-calendar-actions .btn{white-space:nowrap}
+.fie-calendar-actions .fie-external-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border:1px solid #294354;border-radius:8px;background:#edf2f5;color:#183342;font-weight:700;font-size:14px;text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
+.fie-calendar-actions .fie-external-link:hover{background:#dce8ed;border-color:#176b78;transform:translateY(-1px)}
+.fie-calendar-updated{font-size:11px;color:var(--muted,#9fb0c3);margin:-6px 0 12px}
+@media(max-width:760px){.fie-calendar-actions{width:100%}.fie-calendar-actions .btn{flex:1;justify-content:center}}
+
+
 </style>
 </head>
 <body>
 <header><div class="brand-mark">FA</div><div><h1>Fencing Analytics</h1><p>Панель тренера · аналітика фехтування</p></div></header>
 <nav aria-label="Головна навігація">
-<button class="active" data-tab="dashboard"><span class="nav-icon">▦</span>Огляд</button><button data-tab="competition"><span class="nav-icon">◈</span>Змагання / імпорт</button><button id="athleteDashboardTab" data-tab="athleteDashboard" class="hidden">Мій кабінет</button><button id="coachReviewTab" data-tab="coachReview" class="hidden"><span class="nav-icon">✓</span>На перевірці</button><button data-tab="athletes"><span class="nav-icon">♙</span>Спортсмени</button><button data-tab="bouts"><span class="nav-icon">⚔</span>Бої</button><button data-tab="analysis"><span class="nav-icon">◉</span>Аналіз бою</button><button data-tab="stats"><span class="nav-icon">▥</span>Статистика</button><button type="button" id="languageToggle" class="language-toggle nav-language-toggle" aria-label="Switch language">EN</button><div class="nav-caption">КОНТРОЛЬ</div>
+<button class="active" data-tab="dashboard"><span class="nav-icon">▦</span>Огляд</button><button data-tab="competition"><span class="nav-icon">◈</span>Змагання / імпорт</button><button id="athleteDashboardTab" data-tab="athleteDashboard" class="hidden">Мій кабінет</button><button id="coachReviewTab" data-tab="coachReview" class="hidden"><span class="nav-icon">✓</span>На перевірці</button><button data-tab="athletes"><span class="nav-icon">♙</span>Спортсмени</button><button data-tab="bouts"><span class="nav-icon">⚔</span>Бої</button><button data-tab="analysis"><span class="nav-icon">◉</span>Аналіз бою</button><button data-tab="stats"><span class="nav-icon">▥</span>Статистика</button><button data-tab="fieCalendar"><span class="nav-icon">▦</span>Календар FIE</button><button type="button" id="languageToggle" class="language-toggle nav-language-toggle" aria-label="Switch language">EN</button><div class="nav-caption">КОНТРОЛЬ</div>
 </nav>
 <main>
 <section id="dashboard" class="tab active">
@@ -131,6 +167,33 @@ nav .nav-language-toggle{position:static!important;display:inline-flex!important
  </div>
  <div class="card"><h2>Як експортувати з Fencing Time Live</h2><ol><li>Увійди у свій акаунт Fencing Time Live у Chrome.</li><li>На сторінках Pools, Tableau та Results запусти розширення Fencing Analytics V6 і збережи JSON.</li><li>Вибери всі три JSON-файли вище та натисни «Імпортувати».</li></ol><p class="hint">Якщо вже є нормалізований JSON, достатньо завантажити лише його. Посилання на сторінку саме по собі не імпортує дані через авторизацію та обмеження стороннього сайту.</p></div>
 </section>
+<section id="fieCalendar" class="tab">
+ <div class="card fie-calendar-card">
+  <div class="fie-calendar-head">
+   <div><div class="eyebrow" id="fieSeasonEyebrow">FIE · SEASON 2026–2027</div><h2>Календар FIE</h2>
+   <p class="muted">Офіційні змагання з шаблі серед чоловіків — Senior та Junior. Індивідуальні й командні події.</p></div>
+   <div class="fie-calendar-actions"><button class="btn primary" type="button" id="fieRefreshBtn">Оновити календар FIE ↻</button><a class="fie-external-link" href="https://fie.org/events/" target="_blank" rel="noopener noreferrer">Повний календар FIE ↗</a></div>
+  </div>
+  <div class="fie-calendar-controls">
+   <label>Сезон
+    <select id="fieSeasonFilter"><option value="2027" selected>2026–2027</option><option value="2026">2025–2026</option></select>
+   </label>
+   <label>Категорія
+    <select id="fieCategoryFilter"><option value="all">Senior + Junior</option><option value="Senior">Senior</option><option value="Junior">Junior</option></select>
+   </label>
+   <label>Статус
+    <select id="fieStatusFilter"><option value="all">Усі змагання</option><option value="past">Пройшли</option><option value="upcoming">Майбутні</option></select>
+   </label>
+   <label class="fie-search-label">Пошук
+    <input id="fieSearch" type="search" placeholder="Назва, місто або країна…">
+   </label>
+  </div>
+  <div class="fie-calendar-summary" id="fieCalendarSummary" aria-live="polite"></div><div class="fie-calendar-updated" id="fieCalendarUpdated"></div>
+  <div id="fieCalendarList" class="fie-calendar-list"></div>
+  <p class="hint fie-calendar-note">Список сформовано за офіційними сторінками FIE та перевірено 1 грудня 2026 року. Посилання ведуть на сторінки турнірів FIE. Дати й склад календаря можуть змінюватися організаторами.</p>
+ </div>
+</section>
+
 <section id="athletes" class="tab">
  <div class="card"><h2>Мої спортсмени</h2><p class="hint">Твій персональний список спортсменів для швидкого призначення аналізів. Спортсмен автоматично додається сюди після першого призначення.</p>
  <div class="grid"><div><label for="savedAthleteName">Ім’я спортсмена</label><input id="savedAthleteName" placeholder="Ім’я та прізвище"></div><div><label for="savedAthleteEmail">Електронна адреса</label><input id="savedAthleteEmail" type="email" placeholder="athlete@example.com"></div></div>
@@ -949,5 +1012,69 @@ $('exportMigrationBtn').addEventListener('click',()=>{
  obs.observe(document.body,{subtree:true,childList:true,characterData:true});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply();
 })();
+</script>
+<script>
+
+(function(){
+ const $=id=>document.getElementById(id);
+ let events=[],lastUpdated=null,loading=false;
+ const monthUk=["січень","лютий","березень","квітень","травень","червень","липень","серпень","вересень","жовтень","листопад","грудень"];
+ const monthEn=["January","February","March","April","May","June","July","August","September","October","November","December"];
+ const locale=()=>document.documentElement.lang==="en"?"en":"uk";
+ const tr=(uk,en)=>locale()==="en"?en:uk;
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const dateFmt=d=>d?new Date(d+"T12:00:00").toLocaleDateString(locale()==="en"?"en-GB":"uk-UA",{day:"2-digit",month:"short"}):"";
+ function setStatus(text){const el=$("fieCalendarUpdated");if(el)el.textContent=text;}
+ async function loadCalendar(){
+  if(!window.supabaseClient){setStatus(tr("Немає підключення до Supabase.","Supabase connection unavailable."));return;}
+  const {data,error}=await window.supabaseClient.from("fie_calendar_events").select("id,tournament_url,name,start_date,end_date,city,country,category,weapon,gender,has_individual,has_team,season,updated_at").order("start_date",{ascending:true});
+  if(error)throw error;
+  events=(data||[]).map(e=>({...e,start:e.start_date,end:e.end_date,place:[e.city,e.country].filter(Boolean).join(", ")}));
+  const seasonSelect=$("fieSeasonFilter");if(seasonSelect){const seasons=[...new Set(events.map(e=>Number(e.season)).filter(Number.isFinite))].sort((a,b)=>b-a);seasonSelect.innerHTML=seasons.map(y=>`<option value="${y}">${y-1}–${y}</option>`).join("");if(seasons.includes(2027))seasonSelect.value="2027";else if(seasons.length&&!seasons.includes(Number(seasonSelect.value)))seasonSelect.value=String(seasons[0]);}
+  lastUpdated=events.reduce((v,e)=>!v||e.updated_at>v?e.updated_at:v,null);
+  if(lastUpdated){const d=new Date(lastUpdated);setStatus(tr("Останнє оновлення: ","Last updated: ")+d.toLocaleString(locale()==="en"?"en-GB":"uk-UA"));}
+  else setStatus(tr("Календар ще не синхронізовано.","Calendar has not been synchronized yet."));
+  render();
+ }
+ async function refreshCalendar(){
+  if(loading)return;loading=true;const b=$("fieRefreshBtn");if(b){b.disabled=true;b.textContent=tr("Оновлюю…","Refreshing…");}
+  setStatus(tr("Отримую актуальні дані з FIE…","Fetching current data from FIE…"));
+  try{
+   const {data,error}=await window.supabaseClient.functions.invoke("fie-calendar-sync",{body:{}});
+   if(error)throw error;
+   if(!data?.ok)throw new Error(data?.error||"FIE sync failed");
+   await loadCalendar();
+   setStatus(tr("Оновлено: ","Updated: ")+data.received+" "+tr("подій · опрацьовано ","events · scanned ")+data.tournaments_scanned+" "+tr("турнірів на ","tournaments across ")+(data.pages?.length||1)+" "+tr("сторінках · ","pages · ")+new Date(data.updated_at).toLocaleString(locale()==="en"?"en-GB":"uk-UA"));
+  }catch(e){setStatus(tr("Не вдалося оновити календар: ","Calendar update failed: ")+(e?.message||String(e)));}
+  finally{loading=false;if(b){b.disabled=false;b.textContent=tr("Оновити календар FIE ↻","Refresh FIE calendar ↻");}}
+ }
+ function render(){
+  const season=Number($("fieSeasonFilter")?.value||2027),cat=$("fieCategoryFilter")?.value||"all",status=$("fieStatusFilter")?.value||"all",q=($("fieSearch")?.value||"").trim().toLowerCase();
+  const now=new Date();now.setHours(0,0,0,0);
+  const filtered=events.filter(e=>{const st=e.end?new Date(e.end+"T23:59:59"):null;const past=st&&st<now;return Number(e.season)===season&&(cat==="all"||e.category===cat)&&(status==="all"||(status==="past"&&past)||(status==="upcoming"&&!past))&&(!q||`${e.name} ${e.place} ${e.category}`.toLowerCase().includes(q));});
+  const eyebrow=$("fieSeasonEyebrow");if(eyebrow)eyebrow.textContent=`FIE · SEASON ${season-1}–${season}`;
+  const summary=$("fieCalendarSummary");
+  if(summary)summary.textContent=tr("Знайдено ","Found ")+filtered.length+" "+tr("змагань","competitions")+" · Senior: "+filtered.filter(e=>e.category==="Senior").length+" · Junior: "+filtered.filter(e=>e.category==="Junior").length;
+  const list=$("fieCalendarList");if(!list)return;
+  if(!filtered.length){list.innerHTML=`<div class="fie-calendar-empty">${tr("Немає змагань за вибраними фільтрами. Натисни «Оновити календар FIE».","No competitions match the selected filters. Click “Refresh FIE calendar”.")}</div>`;return;}
+  let html="",lastMonth="";
+  filtered.forEach(e=>{
+   const d=e.start?new Date(e.start+"T12:00:00"):null,monthKey=e.start?e.start.slice(0,7):"unknown";
+   if(monthKey!==lastMonth){const m=d?(locale()==="en"?monthEn[d.getMonth()]:monthUk[d.getMonth()]):tr("Дата невідома","Date unknown");html+=`<div class="fie-calendar-month">${m}${d?" "+d.getFullYear():""}</div>`;lastMonth=monthKey;}
+   const past=e.end?new Date(e.end+"T23:59:59")<now:false;
+   const tags=`<span class="fie-event-tag">${esc(e.category)}</span><span class="fie-event-tag">${tr("Чоловіча шабля","Men's Sabre")}</span>${e.has_individual?`<span class="fie-event-tag">${tr("Індивідуально","Individual")}</span>`:""}${e.has_team?`<span class="fie-event-tag">${tr("Командно","Team")}</span>`:""}`;
+   const range=e.start?dateFmt(e.start)+(e.end&&e.end!==e.start?" – "+dateFmt(e.end):""):"";
+   html+=`<article class="fie-event-row"><div class="fie-event-date">${range||tr("Дата уточнюється","Date TBA")}<small>${d?d.getFullYear():""}</small></div><div class="fie-event-main"><div class="fie-event-title">${esc(e.name)}</div><div class="fie-event-meta">${esc(e.place||"")}</div><div class="fie-event-tags">${tags}</div></div><div><span class="fie-event-status ${past?"past":"upcoming"}">${past?tr("Пройшло","Completed"):tr("Майбутнє","Upcoming")}</span><br><a class="fie-event-link" href="${esc(e.tournament_url)}" target="_blank" rel="noopener noreferrer">${tr("Відкрити турнір на FIE ↗","Open tournament on FIE ↗")}</a></div></article>`;
+  });
+  list.innerHTML=html;
+ }
+ ["fieSeasonFilter","fieCategoryFilter","fieStatusFilter","fieSearch"].forEach(id=>$(id)?.addEventListener("input",render));
+ $("fieRefreshBtn")?.addEventListener("click",refreshCalendar);
+ document.querySelector('nav button[data-tab="fieCalendar"]')?.addEventListener("click",()=>loadCalendar().catch(e=>{setStatus(e.message);calendarToast('Не вдалося завантажити календар: '+e.message,'error')}));
+ $("languageToggle")?.addEventListener("click",()=>setTimeout(render,50));
+ document.addEventListener("DOMContentLoaded",()=>loadCalendar().catch(e=>setStatus(e.message)));
+ if(document.readyState!=="loading")loadCalendar().catch(e=>setStatus(e.message));
+})();
+
 </script>
 </body></html>
