@@ -235,6 +235,8 @@ const shareParams=new URLSearchParams(location.search);state.sharedBoutKey=share
 const SUPABASE_URL='https://dfmpwcqmxxfjluyzjfrw.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_d3h3pslimRXrytPy4ngAkA_qJAwqrEq';
 const supabaseClient=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
+// Expose the initialized client for independent modules such as the FIE calendar.
+if(supabaseClient) window.supabaseClient=supabaseClient;
 
 try{state.events=JSON.parse(localStorage.getItem(LS_EVENTS)||'[]')}catch(e){state.events=[]}
 // Small DOM/data helpers: element lookup, text normalization, HTML escaping, and athlete-name matching.
@@ -1037,6 +1039,7 @@ $('exportMigrationBtn').addEventListener('click',()=>{
   render();
  }
  async function refreshCalendar(){
+  if(!window.supabaseClient){setStatus(tr("Supabase не підключений. Перезавантаж сторінку; якщо помилка залишиться, перевір завантаження Supabase SDK.","Supabase client is not initialized. Reload the page; if this persists, check the Supabase SDK loading."));calendarToast(tr("Не вдалося підключити Supabase.","Supabase client unavailable."),"error");return;}
   if(loading)return;loading=true;const b=$("fieRefreshBtn");if(b){b.disabled=true;b.textContent=tr("Оновлюю…","Refreshing…");}
   setStatus(tr("Отримую актуальні дані з FIE…","Fetching current data from FIE…"));
   try{
