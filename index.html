@@ -118,7 +118,7 @@ nav .nav-language-toggle{position:static!important;display:inline-flex!important
 <body>
 <header><div class="brand-mark">FA</div><div><h1>Fencing Analytics</h1><p>Панель тренера · аналітика фехтування</p></div></header>
 <nav aria-label="Головна навігація">
-<button class="active" data-tab="dashboard"><span class="nav-icon">▦</span>Огляд</button><button data-tab="competition"><span class="nav-icon">◈</span>Змагання / імпорт</button><button id="athleteDashboardTab" data-tab="athleteDashboard" class="hidden">Мій кабінет</button><button id="coachReviewTab" data-tab="coachReview" class="hidden"><span class="nav-icon">✓</span>На перевірці</button><button data-tab="athletes"><span class="nav-icon">♙</span>Спортсмени</button><button data-tab="bouts"><span class="nav-icon">⚔</span>Бої</button><button data-tab="analysis"><span class="nav-icon">◉</span>Аналіз бою</button><button data-tab="stats"><span class="nav-icon">▥</span>Статистика</button><button data-tab="fieCalendar"><span class="nav-icon">▦</span>Календар FIE</button><button type="button" id="languageToggle" class="language-toggle nav-language-toggle" aria-label="Switch language">EN</button><div class="nav-caption">КОНТРОЛЬ</div>
+<button class="active" data-tab="dashboard"><span class="nav-icon">▦</span>Огляд</button><button data-tab="competition"><span class="nav-icon">◈</span>Змагання / імпорт</button><button id="athleteDashboardTab" data-tab="athleteDashboard" class="hidden">Мій кабінет</button><button id="coachReviewTab" data-tab="coachReview" class="hidden"><span class="nav-icon">✓</span>На перевірці</button><button data-tab="athletes"><span class="nav-icon">♙</span>Спортсмени</button><button data-tab="bouts"><span class="nav-icon">⚔</span>Бої</button><button data-tab="analysis"><span class="nav-icon">◉</span>Аналіз бою</button><button data-tab="stats"><span class="nav-icon">▥</span>Статистика</button><button data-tab="fieCalendar"><span class="nav-icon">▦</span>Календар FIE</button><button data-tab="fieRatings"><span class="nav-icon">🏆</span>Рейтинги FIE</button><button type="button" id="languageToggle" class="language-toggle nav-language-toggle" aria-label="Switch language">EN</button><div class="nav-caption">КОНТРОЛЬ</div>
 </nav>
 <main>
 <section id="dashboard" class="tab active">
@@ -194,6 +194,24 @@ nav .nav-language-toggle{position:static!important;display:inline-flex!important
  </div>
 </section>
 
+<section id="fieRatings" class="tab">
+ <div class="card">
+  <div class="fie-calendar-head"><div><div class="eyebrow">FIE · SABRE RANKINGS</div><h2>Рейтинги FIE</h2><p class="muted">Офіційні рейтинги чоловічої та жіночої шаблі. Кожна комбінація фільтрів зберігається окремо.</p></div>
+  <button class="btn primary" id="fieRankingRefresh" type="button">Оновити рейтинги FIE ↻</button></div>
+  <div class="fie-calendar-controls">
+   <label>Стать<select id="fieRankGender"><option value="M">Чоловіки</option><option value="F">Жінки</option></select></label>
+   <label>Категорія<select id="fieRankCategory"><option value="S">Senior</option><option value="J">Junior</option></select></label>
+   <label>Тип рейтингу<select id="fieRankType"><option value="I">Individual</option><option value="E">Team</option></select></label>
+   <label>Сезон<select id="fieRankSeason"><option value="2027">2026–2027</option><option value="2026">2025–2026</option></select></label>
+  </div>
+  <div id="fieRankingStatus" class="status">Оберіть фільтри та завантажте рейтинг.</div>
+  <div id="fieRankingSummary" class="fie-calendar-summary"></div>
+  <div class="scroll"><table><thead id="fieRankingHead"><tr><th>Місце</th><th>Спортсмен / країна</th><th>Країна</th><th>Очки</th><th>Зміна</th></tr></thead><tbody id="fieRankingRows"><tr><td colspan="5">Натисніть «Оновити рейтинги FIE».</td></tr></tbody></table></div>
+  <h3>Україна 🇺🇦</h3><div id="fieUkraineRanking" class="grid"></div>
+  <p class="hint">Історія змін формується з моменту першої синхронізації в Fencing Analytics. Для першого знімка попередня позиція ще відсутня.</p>
+  <a class="fie-external-link" id="fieRankingOfficial" href="https://fie.org/athletes/detailed-ranking?season=2027&category=S&gender=M&type=I&weapon=S" target="_blank" rel="noopener noreferrer">Відкрити офіційний рейтинг FIE ↗</a>
+ </div>
+</section>
 <section id="athletes" class="tab">
  <div class="card"><h2>Мої спортсмени</h2><p class="hint">Твій персональний список спортсменів для швидкого призначення аналізів. Спортсмен автоматично додається сюди після першого призначення.</p>
  <div class="grid"><div><label for="savedAthleteName">Ім’я спортсмена</label><input id="savedAthleteName" placeholder="Ім’я та прізвище"></div><div><label for="savedAthleteEmail">Електронна адреса</label><input id="savedAthleteEmail" type="email" placeholder="athlete@example.com"></div></div>
@@ -1079,5 +1097,39 @@ $('exportMigrationBtn').addEventListener('click',()=>{
  if(document.readyState!=="loading")loadCalendar().catch(e=>setStatus(e.message));
 })();
 
+</script>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const filters=()=>({gender:$("fieRankGender").value,category:$("fieRankCategory").value,type:$("fieRankType").value,season:$("fieRankSeason").value});
+ const params=f=>`season=${f.season}&category=${f.category}&gender=${f.gender}&type=${f.type}&weapon=S`;
+ const official=()=>{const f=filters();$("fieRankingOfficial").href="https://fie.org/athletes/detailed-ranking?"+params(f)};
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const load=async()=>{
+  const f=filters();official();const status=$("fieRankingStatus");status.className="status";status.textContent="Завантажую збережений рейтинг…";
+  const client=window.supabaseClient;if(!client){status.className="status err";status.textContent="Supabase не підключений.";return;}
+  try{
+   const {data,error}=await client.from("fie_ranking_snapshots").select("sync_id,rank_position,athlete_name,country_code,points,captured_at").eq("season",Number(f.season)).eq("category",f.category).eq("gender",f.gender).eq("ranking_type",f.type).eq("weapon","S").order("captured_at",{ascending:false}).limit(4000);
+   if(error)throw error;
+   if(!data?.length){$("fieRankingRows").innerHTML='<tr><td colspan="5">Ще немає збереженого рейтингу. Натисніть «Оновити рейтинги FIE».</td></tr>';$("fieUkraineRanking").innerHTML="";status.textContent="Немає збережених даних для цієї комбінації.";return;}
+   const latest=data[0].sync_id, current=data.filter(x=>x.sync_id===latest);
+   const previous=data.find(x=>x.sync_id!==latest), prevRows=data.filter(x=>x.sync_id===previous?.sync_id);
+   const prevMap=new Map(prevRows.map(x=>[x.country_code+"|"+(x.athlete_name||""),x.rank_position]));
+   const rows=current.sort((a,b)=>a.rank_position-b.rank_position);
+   const itemHtml=x=>{const key=x.country_code+"|"+(x.athlete_name||""),old=prevMap.get(key),delta=old==null?null:old-x.rank_position;const movement=delta==null?"—":delta>0?`<span style="color:#16a34a">↑ ${delta}</span>`:delta<0?`<span style="color:#dc2626">↓ ${Math.abs(delta)}</span>`:"—";return `<tr><td>#${x.rank_position}</td><td>${esc(x.athlete_name||x.country_code)}</td><td>${esc(x.country_code)}</td><td>${x.points??"—"}</td><td>${movement}</td></tr>`;};
+   $("fieRankingRows").innerHTML=rows.map(itemHtml).join("");
+   const uk=rows.filter(x=>x.country_code==="UKR");
+   $("fieUkraineRanking").innerHTML=uk.length?uk.map(x=>{const old=prevMap.get(x.country_code+"|"+(x.athlete_name||"")),delta=old==null?null:old-x.rank_position;const movement=delta==null?"Немає попереднього знімка":delta>0?`<span style="color:#16a34a">↑ ${delta} місць</span>`:delta<0?`<span style="color:#dc2626">↓ ${Math.abs(delta)} місць</span>`:"Без змін";return `<div class="box"><b>${esc(x.athlete_name||"Україна")}</b><div class="big">#${x.rank_position}</div><div>${x.points??"—"} очок</div><div>${movement}</div></div>`;}).join(""):'<div class="box">Українських записів у цьому рейтингу не знайдено.</div>';
+   status.className="status ok";status.textContent=`Завантажено ${rows.length} позицій. Останнє оновлення: ${new Date(data[0].captured_at).toLocaleString("uk-UA")}.`;
+   $("fieRankingSummary").textContent=`${f.gender==="M"?"Чоловіки":"Жінки"} · ${f.category==="S"?"Senior":"Junior"} · ${f.type==="I"?"Individual":"Team"} · Sabre`;
+  }catch(e){status.className="status err";status.textContent="Не вдалося завантажити рейтинг: "+e.message;}
+ };
+ $("fieRankingRefresh")?.addEventListener("click",async()=>{
+  const status=$("fieRankingStatus"),f=filters();status.className="status";status.textContent="Отримую рейтинги з FIE для всіх 8 комбінацій…";
+  try{const client=window.supabaseClient;if(!client)throw new Error("Supabase не підключений.");const {data,error}=await client.functions.invoke("fie-ranking-sync",{body:{season:Number(f.season)}});if(error)throw error;if(!data?.ok)throw new Error(data?.error||"Помилка синхронізації.");status.className="status ok";status.textContent=`Синхронізовано ${data.received} записів у ${data.combinations} комбінаціях.`;await load();}catch(e){status.className="status err";status.textContent="Помилка синхронізації FIE: "+e.message;}
+ });
+ ["fieRankGender","fieRankCategory","fieRankType","fieRankSeason"].forEach(id=>$(id)?.addEventListener("change",load));
+ document.querySelector('nav button[data-tab="fieRatings"]')?.addEventListener("click",load);
+})();
 </script>
 </body></html>
