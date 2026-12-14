@@ -116,7 +116,7 @@ nav .nav-language-toggle{position:static!important;display:inline-flex!important
 </style>
 
 <style>
-.stats-compare-panel{background:rgba(15,27,45,.42);border:1px solid var(--border,#3b506b);border-radius:12px;padding:14px;min-width:0}.stats-compare-panel h4{margin:0 0 10px}.stats-compare-panel .compare-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.stats-compare-panel .compare-kpi{background:rgba(255,255,255,.04);padding:9px;border-radius:8px}.stats-compare-panel .compare-kpi strong{display:block;font-size:1.25rem}.stats-compare-panel table{width:100%;border-collapse:collapse}.stats-compare-panel td,.stats-compare-panel th{padding:7px 5px;border-bottom:1px solid rgba(150,170,195,.18);text-align:left;font-size:.88rem}.stats-compare-panel .compare-balance{margin-top:12px}.stats-compare-panel .compare-balance div{display:flex;justify-content:space-between;gap:8px;padding:5px 0}.stats-compare-panel .positive{color:#55d6a5}.stats-compare-panel .negative{color:#ff8585}
+.stats-compare-panel{background:rgba(15,27,45,.42);border:1px solid var(--border,#3b506b);border-radius:12px;padding:14px;min-width:0}.stats-compare-panel h4{margin:0 0 10px}.stats-compare-panel .compare-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.stats-compare-panel .compare-kpi{background:rgba(255,255,255,.04);padding:9px;border-radius:8px}.stats-compare-panel .compare-kpi strong{display:block;font-size:1.25rem}.stats-compare-panel table{width:100%;border-collapse:collapse}.stats-compare-panel td,.stats-compare-panel th{padding:7px 5px;border-bottom:1px solid rgba(150,170,195,.18);text-align:left;font-size:.88rem}.stats-compare-panel td.compare-situation{font-size:.96rem;font-weight:750;color:#65d8c7;background:rgba(76,201,180,.075);letter-spacing:.01em}.stats-compare-panel td.compare-subtype{font-size:.80rem;font-weight:500;color:#b8c8dc;padding-left:20px}.stats-compare-panel td.compare-subtype:before{content:'↳ ';color:#7894b2}.stats-compare-panel .compare-balance{margin-top:12px}.stats-compare-panel .compare-balance div{display:flex;justify-content:space-between;gap:8px;padding:5px 0}.stats-compare-panel .positive{color:#55d6a5}.stats-compare-panel .negative{color:#ff8585}
 </style>
 </head>
 <body>
@@ -957,10 +957,10 @@ function renderBoutComparePanel(bout,events){
  const scored=events.filter(e=>e.action==='Завдав'),received=events.filter(e=>e.action==='Отримав');
  const zones=[['Атака','Атака'],['Середина доріжки','Середина'],['Захист','Захист']];
  const pct=(n,total)=>total?Math.round(n/total*100):0;
- const row=(label,n,total)=>`<tr><td>${label}</td><td>${n}</td><td>${pct(n,total)}%</td></tr>`;
- const subtypeRows=(list,zone,defs)=>defs.map(([label,detail])=>row(label,list.filter(e=>normalizeZone(e.zone)===zone&&normalizeZoneDetail(e.zoneDetail)===detail).length,list.filter(e=>normalizeZone(e.zone)===zone).length)).join('');
+ const row=(label,n,total,subtype=false)=>`<tr><td class="${subtype?'compare-subtype':'compare-situation'}">${label}</td><td>${n}</td><td>${pct(n,total)}%</td></tr>`;
+ const subtypeRows=(list,zone,defs)=>defs.map(([label,detail])=>row(label,list.filter(e=>normalizeZone(e.zone)===zone&&normalizeZoneDetail(e.zoneDetail)===detail).length,list.filter(e=>normalizeZone(e.zone)===zone).length,true)).join('');
  const section=(label,list,kind)=>{let html=`<h5>${label}: ${list.length}</h5><table><thead><tr><th>Ситуація / підтип</th><th>К-сть</th><th>%</th></tr></thead><tbody>`;
-  for(const [zone] of zones){const z=list.filter(e=>normalizeZone(e.zone)===zone);html+=row(zone,z.length,list.length);
+  for(const [zone] of zones){const z=list.filter(e=>normalizeZone(e.zone)===zone);html+=row(zone,z.length,list.length,false);
    if(zone==='Середина доріжки')html+=subtypeRows(list,zone,[['На підготовку','на підготовку'],['Парад-репост','парад-репост'],['Проста атака','проста атака']]);
    if(zone==='Захист'&&kind==='scored')html+=subtypeRows(list,zone,[['Контр-атака','контр-атака'],['Парад-репост','парад-репост'],['Перехват-удар','перехват-удар']]);
    if(zone==='Атака'&&kind==='received')html+=subtypeRows(list,zone,[['Парад-репост','парад-репост'],['Контр-атака','контр-атака'],['Перехват-удар','перехват-удар']]);
